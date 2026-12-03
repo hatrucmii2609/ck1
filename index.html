@@ -25,11 +25,64 @@ main{max-width:1160px;margin:auto;padding:0 24px}.section{padding:95px 0;border-
 footer{background:var(--night);color:#c8c2b8;padding:40px 24px;text-align:center;font-size:11px}footer strong{font:600 22px var(--serif);color:var(--paper)}
 @media(max-width:760px){.navlinks{display:none}.hero{min-height:590px}.section{padding:68px 0}.section-head{grid-template-columns:50px 1fr;gap:10px}.span4,.span5,.span6,.span7,.span8{grid-column:span 12}.timeline{grid-template-columns:1fr 1fr}.poem-map,.analysis,.takeaway{grid-template-columns:1fr}.art-list{grid-template-columns:1fr}.darkband{margin:0 -24px;padding:55px 24px}.card{padding:21px}}
 @media print{header,.progress,.navbtn,.scroll,.quiz{display:none!important}.hero{min-height:350px}.section{padding:35px 0;break-inside:avoid}.darkband{margin:0;padding:35px}.card,.analysis article{break-inside:avoid}}
+
+/* TRI THUC + MOTION */
+:root{--leaf:#b86b3f;--sage:#64745c}
+.leaf-layer{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.falling-leaf{position:absolute;top:-45px;left:var(--x);font-size:var(--size);opacity:0;animation:leafFall var(--duration) linear var(--delay) infinite;filter:drop-shadow(0 3px 3px #0002)}
+@keyframes leafFall{0%{transform:translate3d(0,-8vh,0) rotate(0deg);opacity:0}8%{opacity:.8}50%{transform:translate3d(var(--drift),55vh,0) rotate(240deg)}92%{opacity:.7}100%{transform:translate3d(calc(var(--drift)*-.6),112vh,0) rotate(540deg);opacity:0}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+#trithuc{background:linear-gradient(180deg,#eee7da 0%,#f4f0e8 100%);margin:0 calc((1160px - 100vw)/2);padding:88px max(24px,calc((100vw - 1112px)/2));}
+.glossary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.term{background:#fffaf2;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.term summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;font:600 18px var(--serif)}
+.term summary::-webkit-details-marker{display:none}
+.term summary:after{content:"＋";font:400 17px var(--sans);color:var(--rust);transition:transform .25s}
+.term[open] summary:after{content:"−";transform:rotate(180deg)}
+.term-body{padding:0 20px 19px;color:#5e5b55;font-size:12px;line-height:1.8}
+.term-body b{color:var(--ink)}
+.term-index{font:600 10px var(--sans);letter-spacing:.12em;color:var(--rust);margin-right:8px}
+.term-wide{grid-column:1/-1}
+.term-body ul{padding-left:18px;margin:8px 0}
+.term-body li{margin:5px 0}
+.definition-callout{margin-top:20px;padding:18px 20px;background:#e3d8c7;border-left:3px solid var(--rust);font-size:12px;color:#51483e}
+.applied-title{margin:45px 0 18px;font:600 29px var(--serif)}
+.applied-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.applied{background:var(--night);color:var(--paper);padding:22px;border-radius:3px}
+.applied small{color:#d5ad78;letter-spacing:.15em;font-size:9px;font-weight:800}
+.applied h3{font:600 20px var(--serif);margin:7px 0}
+.applied p{font-size:12px;color:#d4cec4;margin:0}
+.rhyme{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.rhyme span{background:#f2e7d7;color:#754332;border-radius:24px;padding:6px 12px;font:600 13px var(--serif)}
+.quiz{border:1px solid rgba(166,79,53,.18);border-radius:4px}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.score{font:600 13px var(--sans);color:var(--rust);background:#fff8ee;padding:8px 13px;border-radius:30px}
+.q button{border-radius:3px;transition:transform .16s,border-color .16s,background .16s}
+.q button:active{transform:scale(.985)}
+.q button:disabled{cursor:default;opacity:1}
+.q button.wrong{animation:wrongShake .38s ease;border-width:2px}
+@keyframes wrongShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}}
+.feedback.good{color:#476844}.feedback.bad{color:#a64f35}
+.quiz-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:20px}
+.quiz-actions button{border:0;border-radius:30px;background:var(--night);color:white;padding:11px 17px;font:600 11px var(--sans);cursor:pointer}
+.quiz-actions button.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#celebration{position:fixed;inset:0;z-index:40;pointer-events:none;display:none;align-items:center;justify-content:center}
+#celebration.show{display:flex}
+.celebrate-card{background:rgba(23,27,32,.94);color:#fff5e7;padding:24px 32px;border:1px solid #c69a5b;text-align:center;box-shadow:0 15px 60px #0004;animation:popIn .45s cubic-bezier(.2,.9,.3,1.3)}
+.celebrate-card strong{display:block;font:600 29px var(--serif);color:#e9c18a}
+.celebrate-card span{font-size:12px;color:#e5d9c8}
+@keyframes popIn{0%{transform:scale(.7) translateY(20px);opacity:0}100%{transform:scale(1) translateY(0);opacity:1}}
+.confetti-leaf{position:fixed;top:-25px;z-index:41;pointer-events:none;animation:confettiDrop 1.9s ease-in forwards}
+@keyframes confettiDrop{to{transform:translate3d(var(--dx),105vh,0) rotate(680deg);opacity:.1}}
+@media(max-width:760px){#trithuc{margin:0 -24px;padding:62px 24px}.glossary-grid,.applied-grid{grid-template-columns:1fr}.term-wide{grid-column:auto}.term summary{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<header><nav class="nav"><div class="brand">VĂN HỌC · 10</div><div class="navlinks"><a href="#tacgia">Tác giả</a><a href="#tacpham">Tác phẩm</a><a href="#doc-hieu">Đọc hiểu</a><a href="#nghethuat">Nghệ thuật</a><a href="#tongket">Tổng kết</a></div><button class="navbtn" onclick="window.print()">In / lưu PDF ↗</button></nav></header>
+<header><nav class="nav"><div class="brand">VĂN HỌC · 10</div><div class="navlinks"><a href="#trithuc">Tri thức ngữ văn</a><a href="#tacgia">Tác giả</a><a href="#tacpham">Tác phẩm</a><a href="#doc-hieu">Đọc hiểu</a><a href="#nghethuat">Nghệ thuật</a><a href="#tongket">Tổng kết</a></div><button class="navbtn" onclick="window.print()">In / lưu PDF ↗</button></nav></header>
 <section class="hero">
  <div class="hero-inner">
   <div class="eyebrow">Bài 02 · Vẻ đẹp của thơ ca</div>
@@ -41,6 +94,33 @@ footer{background:var(--night);color:#c8c2b8;padding:40px 24px;text-align:center
  </div>
 </section>
 <main>
+
+<section class="section" id="trithuc">
+ <div class="section-head"><div class="num">00</div><div><div class="kicker">Nền tảng cần nhớ</div><h2>Tri thức ngữ văn</h2></div></div>
+ <p class="lead">Mở từng thẻ để khám phá những khái niệm quan trọng của thơ ca. Sau đó, xem chúng xuất hiện trong “Thu hứng” như thế nào.</p>
+ <div class="glossary-grid">
+  <details class="term" open><summary><span><span class="term-index">01</span>Thơ và thơ trữ tình</span></summary><div class="term-body"><p><b>Thơ</b> là hình thức tổ chức ngôn từ đặc biệt, thường theo mô hình thi luật hoặc nhịp điệu nhất định, nhằm diễn tả tình cảm mãnh liệt hoặc những rung động tinh tế của con người trước thế giới.</p><p><b>Thơ trữ tình</b> là loại thơ tập trung bộc lộ cảm xúc, tâm trạng và thế giới nội tâm của chủ thể trữ tình trước con người, cuộc sống và thiên nhiên.</p><p><b>Ghi nhớ:</b> Ngôn ngữ đời thường, tục ngữ, ca dao có thể được đưa vào thơ để tạo sắc thái gần gũi, dân tộc; đó là một đặc điểm ngôn ngữ, không phải định nghĩa của thơ trữ tình.</p></div></details>
+  <details class="term"><summary><span><span class="term-index">02</span>Nhân vật trữ tình</span></summary><div class="term-body">Còn gọi là <b>chủ thể trữ tình</b>, là người trực tiếp bộc lộ rung động và tình cảm trong bài thơ trước một khung cảnh hoặc sự tình nào đó. Nhân vật trữ tình có mối liên hệ mật thiết với tác giả, song không hoàn toàn đồng nhất với tác giả.</div></details>
+  <details class="term"><summary><span><span class="term-index">03</span>Hình ảnh thơ</span></summary><div class="term-body">Là sự vật, hiện tượng, trạng thái đời sống được tái tạo cụ thể, sống động bằng ngôn từ, khơi dậy cảm giác và gợi ra những ý nghĩa tinh thần nhất định đối với người đọc.</div></details>
+  <details class="term"><summary><span><span class="term-index">04</span>Vần thơ</span></summary><div class="term-body">Là sự cộng hưởng, hòa âm theo quy luật giữa một số âm tiết trong hoặc cuối dòng thơ. Vần liên kết các dòng thơ, góp phần tạo nhịp điệu, nhạc điệu và giọng điệu.</div></details>
+  <details class="term"><summary><span><span class="term-index">05</span>Nhịp điệu</span></summary><div class="term-body">Là những điểm ngắt hoặc ngừng theo chu kì nhất định do tác giả chủ động bố trí. Sự lặp lại có biến đổi của ngôn ngữ và hình ảnh tạo cảm giác về sự vận động của sự sống.</div></details>
+  <details class="term"><summary><span><span class="term-index">06</span>Nhạc điệu</span></summary><div class="term-body">Là cách tổ chức các yếu tố âm thanh của ngôn từ để lời thơ gợi cảm giác âm nhạc. Các phương thức cơ bản gồm gieo vần, ngắt nhịp, điệp và phối hợp thanh bằng – trắc.</div></details>
+  <details class="term"><summary><span><span class="term-index">07</span>Phép đối</summary><div class="term-body">Là cách tổ chức lời văn thành hai vế cân xứng, sóng đôi với nhau cả về ý và lời. Có thể gặp <b>đối cân</b> (thuận chiều) và <b>đối chọi</b> (tương phản).</div></details>
+  <details class="term"><summary><span><span class="term-index">08</span>Thi luật và thể thơ</span></summary><div class="term-body"><p><b>Thi luật:</b> Toàn bộ quy tắc tổ chức ngôn từ trong thơ như gieo vần, ngắt nhịp, hòa thanh, phép đối, số tiếng mỗi dòng và số dòng của bài.</p><p><b>Thể thơ:</b> Sự thống nhất giữa mô hình thi luật và loại hình nội dung của tác phẩm thơ; các thể thơ được hình thành và ổn định trong lịch sử văn học.</p></div></details>
+  <details class="term term-wide"><summary><span><span class="term-index">09</span>Lỗi dùng từ và lỗi trật tự từ</span></summary><div class="term-body"><p><b>Lỗi dùng từ:</b> Dùng từ lặp không cần thiết, sai nghĩa hoặc không phù hợp phong cách của kiểu văn bản.</p><p><b>Lỗi trật tự từ:</b> Sắp xếp từ ngữ sai quy tắc trong cụm từ hoặc câu, khiến thông tin bị hiểu nhầm, hiểu sai và làm giảm hiệu quả giao tiếp.</p><p><b>Mẹo rà soát:</b> Đọc lại câu, kiểm tra nghĩa của từng từ, bỏ phần lặp và sắp xếp các thành phần theo quan hệ ngữ pháp rõ ràng.</p></div></details>
+ </div>
+ <div class="definition-callout"><b>Nhớ nhanh:</b> Hình ảnh thơ cho ta thấy điều gì; vần, nhịp và nhạc điệu khiến lời thơ vang lên ra sao; phép đối tạo thế cân xứng; thi luật quy định cách bài thơ được tổ chức.</div>
+ <h3 class="applied-title">Khi tri thức gặp “Thu hứng”</h3>
+ <div class="applied-grid">
+  <article class="applied"><small>THỂ THƠ & THI LUẬT</small><h3>Thất ngôn bát cú Đường luật</h3><p>Bài thơ có 8 câu, mỗi câu 7 chữ trong nguyên tác; kết cấu gồm Đề – Thực – Luận – Kết, tuân theo quy tắc niêm, luật, vần và đối.</p></article>
+  <article class="applied"><small>HÌNH ẢNH THƠ</small><h3>Mùa thu xứ Quỳ Châu</h3><p>Sương móc trắng xóa (ngọc lộ), rừng phong xơ xác, núi Vu – kẽm Vu, sóng vọt lưng trời và mây sà mặt đất. Cảnh vật vừa cụ thể vừa gợi cảm giác lạnh lẽo, bất an.</p></article>
+  <article class="applied"><small>VẦN THƠ</small><h3>Âm hưởng trầm buồn</h3><p>Các tiếng gieo vần bằng ở cuối những câu 1, 2, 4, 6, 8 trong nguyên tác tạo sự liên kết và dư âm kéo dài. Theo âm Hán Việt thường ghi: lâm – âm – tâm – thâm – châm.</p><div class="rhyme"><span>lâm</span><span>âm</span><span>tâm</span><span>thâm</span><span>châm</span></div></article>
+  <article class="applied"><small>PHÉP ĐỐI</small><h3>Cân xứng mà tương phản</h3><p><b>Câu 3–4:</b> “Lưng trời / mặt đất”, “sóng rợn / mây đùn”, “lòng sông thẳm / cửa ải xa”.<br><b>Câu 5–6:</b> “Khóm cúc / con thuyền”, “tuôn thêm dòng lệ cũ / buộc chặt mối tình nhà”.</p></article>
+  <article class="applied"><small>NHẠC ĐIỆU</small><h3>Âm thanh của nỗi nhớ</h3><p>Sự phối hợp thanh bằng – trắc, nhịp thơ và tiếng chày đập vải tạo âm hưởng trầm lắng. Âm thanh sinh hoạt cuối ngày khiến nỗi nhớ quê càng thấm sâu.</p></article>
+  <article class="applied"><small>MẠCH CẢM XÚC</small><h3>Từ cảnh đến tình</h3><p>Bốn câu đầu mở ra bức tranh thiên nhiên; bốn câu sau đưa người đọc vào nỗi nhớ quê, nhớ nhà và nỗi đau trước thời cuộc.</p></article>
+ </div>
+</section>
+
 <section class="section" id="tacgia">
  <div class="section-head"><div class="num">01</div><div><div class="kicker">Chân dung tác giả</div><h2>Đỗ Phủ · Thi sử của một thời đại</h2></div></div>
  <p class="lead">Đỗ Phủ (712–770), tự Tử Mĩ, là nhà thơ hiện thực lớn của Trung Quốc đời Đường. Thơ ông ghi lại sâu sắc những biến động xã hội và nỗi đau của con người trong thời loạn.</p>
@@ -108,10 +188,11 @@ footer{background:var(--night);color:#c8c2b8;padding:40px 24px;text-align:center
   <div class="summary"><p><b>Nội dung:</b> Bài thơ khắc họa bức tranh mùa thu hiu hắt, dữ dội ở Quỳ Châu; qua đó thể hiện nỗi cô đơn, nhớ quê, thương người và nỗi lo trước thời cuộc của Đỗ Phủ.</p><p><b>Nghệ thuật:</b> Thể thơ thất ngôn bát cú Đường luật, phép đối, hình ảnh giàu sức gợi, bút pháp tả cảnh ngụ tình và giọng thơ trầm buồn.</p></div>
  </div>
  <div class="quiz">
-  <h3>Thử nhớ nhanh · 3 câu hỏi</h3>
-  <div class="q" data-answer="b"><p>1. “Thu hứng” được viết theo thể thơ nào?</p><button data-choice="a">Lục bát</button><button data-choice="b">Thất ngôn bát cú Đường luật</button><button data-choice="c">Song thất lục bát</button><div class="feedback"></div></div>
-  <div class="q" data-answer="c"><p>2. Bài thơ là bài thứ mấy trong chùm “Thu hứng”?</p><button data-choice="a">Bài thứ tư</button><button data-choice="b">Bài thứ tám</button><button data-choice="c">Bài thứ nhất</button><div class="feedback"></div></div>
-  <div class="q" data-answer="a"><p>3. Biện pháp nghệ thuật nổi bật giúp cảnh vật gửi gắm tâm trạng là gì?</p><button data-choice="a">Tả cảnh ngụ tình</button><button data-choice="b">Nói quá</button><button data-choice="c">Chơi chữ</button><div class="feedback"></div></div>
+  <div class="quiz-top"><h3>Thử nhớ nhanh · 3 câu hỏi</h3><div class="score" id="quizScore">0 / 3 chính xác</div></div><p class="note">Chọn đáp án cho từng câu. Đúng sẽ có lá vàng chúc mừng, sai sẽ có hiệu ứng rung nhẹ và gợi ý.</p>
+  <div class="q" data-answer="b" data-hint="Thất ngôn bát cú có tám câu, mỗi câu bảy chữ trong nguyên tác."><p>1. “Thu hứng” được viết theo thể thơ nào?</p><button data-choice="a">Lục bát</button><button data-choice="b">Thất ngôn bát cú Đường luật</button><button data-choice="c">Song thất lục bát</button><div class="feedback"></div></div>
+  <div class="q" data-answer="c" data-hint="Đây là bài mở đầu trong chùm tám bài thơ Thu hứng."><p>2. Bài thơ là bài thứ mấy trong chùm “Thu hứng”?</p><button data-choice="a">Bài thứ tư</button><button data-choice="b">Bài thứ tám</button><button data-choice="c">Bài thứ nhất</button><div class="feedback"></div></div>
+  <div class="q" data-answer="a" data-hint="Tả cảnh ngụ tình là cách mượn cảnh vật để gửi gắm cảm xúc."><p>3. Biện pháp nghệ thuật nổi bật giúp cảnh vật gửi gắm tâm trạng là gì?</p><button data-choice="a">Tả cảnh ngụ tình</button><button data-choice="b">Nói quá</button><button data-choice="c">Chơi chữ</button><div class="feedback"></div></div>
+  <div class="quiz-actions"><button id="quizReset" class="secondary" type="button">Làm lại từ đầu ↻</button><span class="note" id="quizMessage">Cậu có thể thử lại bất cứ lúc nào.</span></div>
  </div>
 </section>
 <section class="section" id="nguon">
@@ -125,10 +206,84 @@ footer{background:var(--night);color:#c8c2b8;padding:40px 24px;text-align:center
 </section>
 </main>
 <footer><strong>THU HỨNG</strong><br>Đỗ Phủ · Ngữ văn 10 · Kết nối tri thức với cuộc sống<br><span style="opacity:.6">Một thoáng thu, nghìn lớp tâm tình.</span></footer>
+<div class="leaf-layer" id="leafLayer" aria-hidden="true"></div>
+<div id="celebration" aria-hidden="true"><div class="celebrate-card"><strong>Xuất sắc! 🍂</strong><span>Thêm một mảnh tri thức đã được ghi nhớ.</span></div></div>
 <script>
 const progress=document.getElementById('progress');
-window.addEventListener('scroll',()=>{const h=document.documentElement;progress.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
-document.querySelectorAll('.q').forEach(q=>{q.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{const ok=btn.dataset.choice===q.dataset.answer;q.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.dataset.choice===q.dataset.answer)b.classList.add('correct')});if(!ok)btn.classList.add('wrong');q.querySelector('.feedback').textContent=ok?'Chính xác! ✦':'Chưa đúng, đáp án đã được đánh dấu.'}))});
+window.addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;progress.style.width=(max>0?h.scrollTop/max*100:0)+'%'},{passive:true});
+
+// Lá thu rơi nhẹ, tự tắt chuyển động nếu người xem bật chế độ giảm animation.
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduceMotion){
+ const layer=document.getElementById('leafLayer');
+ ['🍂','🍁','🍃','🍂','🍁','🍃','🍂','🍁'].forEach((leaf,i)=>{
+  const el=document.createElement('span');el.className='falling-leaf';el.textContent=leaf;
+  el.style.setProperty('--x',(5+i*12)+'%');el.style.setProperty('--size',(14+(i%3)*5)+'px');
+  el.style.setProperty('--duration',(13+(i%4)*3)+'s');el.style.setProperty('--delay',(-i*2.1)+'s');
+  el.style.setProperty('--drift',((i%2?1:-1)*(25+(i%4)*12))+'px');layer.appendChild(el);
+ });
+}
+
+// Nội dung lần lượt hiện ra khi cuộn tới.
+const revealTargets=document.querySelectorAll('.card,.analysis article,.art,.poem-part,.time,.applied,.term');
+revealTargets.forEach(el=>el.classList.add('reveal'));
+if('IntersectionObserver' in window && !reduceMotion){
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}
+ }),{threshold:.12});
+ revealTargets.forEach(el=>observer.observe(el));
+}else revealTargets.forEach(el=>el.classList.add('visible'));
+
+// Mini quiz: đúng thì chúc mừng bằng lá rơi, sai thì rung nhẹ và hiện gợi ý.
+const questions=[...document.querySelectorAll('.quiz .q')];
+const scoreLabel=document.getElementById('quizScore');
+const quizMessage=document.getElementById('quizMessage');
+let score=0,answered=0;
+function updateScore(){
+ scoreLabel.textContent=score+' / '+questions.length+' chính xác';
+ if(answered===questions.length){
+  quizMessage.textContent=score===questions.length?'Trọn bộ chính xác. Đỉnh của chóp!':'Hoàn thành lượt chơi. Cậu thử lại để nâng điểm nhé!';
+  if(score===questions.length)celebrate();
+ }
+}
+function celebrate(){
+ const modal=document.getElementById('celebration');modal.classList.add('show');
+ const symbols=['🍂','🍁','✨','🌟','🍃'];
+ if(!reduceMotion){
+  for(let i=0;i<24;i++){
+   const piece=document.createElement('span');piece.className='confetti-leaf';piece.textContent=symbols[i%symbols.length];
+   piece.style.left=(Math.random()*100)+'vw';piece.style.fontSize=(14+Math.random()*15)+'px';
+   piece.style.setProperty('--dx',((Math.random()-.5)*180)+'px');piece.style.animationDelay=(Math.random()*.45)+'s';
+   document.body.appendChild(piece);setTimeout(()=>piece.remove(),2600);
+  }
+ }
+ setTimeout(()=>modal.classList.remove('show'),1800);
+}
+questions.forEach(q=>{
+ q.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{
+  if(q.dataset.done)return;
+  q.dataset.done='1';answered++;
+  const ok=btn.dataset.choice===q.dataset.answer;
+  q.querySelectorAll('button').forEach(b=>{
+   b.disabled=true;
+   if(b.dataset.choice===q.dataset.answer)b.classList.add('correct');
+  });
+  const feedback=q.querySelector('.feedback');
+  if(ok){score++;feedback.textContent='Chính xác! Cậu nắm bài tốt lắm. ✦';feedback.classList.add('good');}
+  else{btn.classList.add('wrong');feedback.textContent='Chưa đúng. '+(q.dataset.hint||'Hãy xem lại phần tri thức ngữ văn nhé.');feedback.classList.add('bad');}
+  updateScore();
+ }));
+});
+document.getElementById('quizReset').addEventListener('click',()=>{
+ score=0;answered=0;
+ questions.forEach(q=>{
+  delete q.dataset.done;
+  q.querySelectorAll('button').forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong')});
+  const feedback=q.querySelector('.feedback');feedback.textContent='';feedback.classList.remove('good','bad');
+ });
+ scoreLabel.textContent='0 / '+questions.length+' chính xác';
+ quizMessage.textContent='Lượt mới bắt đầu. Cố lên!';
+});
 </script>
 </body>
 </html>
