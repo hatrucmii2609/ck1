@@ -78,11 +78,52 @@ footer{background:var(--night);color:#c8c2b8;padding:40px 24px;text-align:center
 @media(max-width:760px){#trithuc{margin:0 -24px;padding:62px 24px}.glossary-grid,.applied-grid{grid-template-columns:1fr}.term-wide{grid-column:auto}.term summary{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 
+
+/* PRESENTATION MODE */
+html,body{height:100%;overflow:hidden;scroll-behavior:auto}
+body{display:flex;flex-direction:column}
+header{position:relative;flex:0 0 auto;z-index:50}
+.nav{max-width:none;padding:10px 22px;min-height:58px}
+.navlinks{display:none}
+.presentation-controls{display:flex;align-items:center;gap:10px}
+.presentation-controls button{border:1px solid var(--line);background:#fffaf2;color:var(--ink);padding:8px 13px;border-radius:30px;font:600 11px var(--sans);cursor:pointer}
+.presentation-controls button.primary{background:var(--night);color:var(--paper);border-color:var(--night)}
+.presentation-controls button:disabled{opacity:.35;cursor:default}
+#slideCounter{font:600 11px var(--sans);color:var(--muted);min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+#slideStage{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--paper)}
+.slide-panel{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;display:none;scroll-behavior:smooth}
+.slide-panel.active{display:block;animation:slideIn .35s ease both}
+@keyframes slideIn{from{opacity:.35;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+.slide-content{max-width:1160px;margin:0 auto;padding:0 24px}
+.slide-panel>.hero{min-height:100%;height:100%;display:flex}
+.slide-panel>.hero .hero-inner{padding-top:55px;padding-bottom:55px}
+.slide-panel>.slide-content>.section{min-height:100%;padding-top:clamp(35px,6vh,72px);padding-bottom:clamp(35px,6vh,72px)}
+.slide-panel>.slide-content>.darkband{min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.slide-panel>footer{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.slide-panel .section-head{margin-bottom:28px}
+.slide-panel .section{border-bottom:0}
+.slide-hint{position:fixed;bottom:14px;right:22px;z-index:45;font-size:10px;color:var(--muted);background:#fffaf2d9;padding:6px 10px;border-radius:20px;pointer-events:none}
+@media(max-width:760px){
+ .nav{padding:9px 12px;gap:8px}.brand{font-size:10px}.presentation-controls{gap:5px}
+ .presentation-controls button{padding:8px 10px;font-size:10px}#slideCounter{min-width:42px;font-size:10px}
+ .slide-content{padding:0 18px}.slide-panel>.hero .hero-inner{padding:45px 20px}
+ .slide-hint{right:10px;bottom:8px}
+}
+@media print{
+ html,body{height:auto;overflow:visible;display:block}
+ header,.progress,.slide-hint{display:none!important}
+ #slideStage{overflow:visible;height:auto}
+ .slide-panel{position:relative;display:block!important;overflow:visible;min-height:0;page-break-after:always;animation:none!important}
+ .slide-panel>.hero{min-height:350px;height:auto}
+ .slide-panel>.slide-content>.section{min-height:0;padding:35px 0}
+ .darkband{min-height:300px!important}
+}
+
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<header><nav class="nav"><div class="brand">VĂN HỌC · 10</div><div class="navlinks"><a href="#trithuc">Tri thức ngữ văn</a><a href="#tacgia">Tác giả</a><a href="#tacpham">Tác phẩm</a><a href="#doc-hieu">Đọc hiểu</a><a href="#nghethuat">Nghệ thuật</a><a href="#tongket">Tổng kết</a></div><button class="navbtn" onclick="window.print()">In / lưu PDF ↗</button></nav></header>
+<header><nav class="nav"><div class="brand">VĂN HỌC · 10</div><div class="presentation-controls"><button id="prevSlide" type="button">← Trước</button><span id="slideCounter">01 / 10</span><button id="nextSlide" class="primary" type="button">Tiếp →</button><button class="navbtn" onclick="window.print()">In / PDF ↗</button></div></nav></header>
 <section class="hero">
  <div class="hero-inner">
   <div class="eyebrow">Bài 02 · Vẻ đẹp của thơ ca</div>
@@ -210,6 +251,40 @@ footer{background:var(--night);color:#c8c2b8;padding:40px 24px;text-align:center
 <div id="celebration" aria-hidden="true"><div class="celebrate-card"><strong>Xuất sắc! 🍂</strong><span>Thêm một mảnh tri thức đã được ghi nhớ.</span></div></div>
 <script>
 const progress=document.getElementById('progress');
+
+const stage=document.createElement('div');stage.id='slideStage';
+const hero=document.querySelector('.hero');const main=document.querySelector('main');const footer=document.querySelector('footer');
+const slideItems=[hero,...Array.from(main.children),footer].filter(Boolean);
+const panels=[];
+slideItems.forEach((item,index)=>{
+ const panel=document.createElement('section');panel.className='slide-panel';panel.setAttribute('aria-label','Slide '+(index+1));
+ if(item===hero||item===footer){panel.appendChild(item);}
+ else{const content=document.createElement('div');content.className='slide-content';content.appendChild(item);panel.appendChild(content);}
+ stage.appendChild(panel);panels.push(panel);
+});
+main.remove();
+document.querySelector('header').after(stage);
+const hint=document.createElement('div');hint.className='slide-hint';hint.textContent='← → hoặc bấm nút để chuyển slide';document.body.appendChild(hint);
+let currentSlide=0;
+const counter=document.getElementById('slideCounter'),prev=document.getElementById('prevSlide'),next=document.getElementById('nextSlide');
+function showSlide(index){
+ currentSlide=Math.max(0,Math.min(index,panels.length-1));
+ panels.forEach((p,i)=>{p.classList.toggle('active',i===currentSlide);if(i===currentSlide)p.scrollTop=0;});
+ counter.textContent=String(currentSlide+1).padStart(2,'0')+' / '+String(panels.length).padStart(2,'0');
+ prev.disabled=currentSlide===0;next.disabled=currentSlide===panels.length-1;
+ progress.style.width=((currentSlide+1)/panels.length*100)+'%';
+}
+prev.addEventListener('click',()=>showSlide(currentSlide-1));
+next.addEventListener('click',()=>showSlide(currentSlide+1));
+document.addEventListener('keydown',e=>{
+ if(['ArrowRight','PageDown',' '].includes(e.key)&&!e.target.closest('button,summary,a')){e.preventDefault();showSlide(currentSlide+1);}
+ if(['ArrowLeft','PageUp'].includes(e.key)&&!e.target.closest('button,summary,a')){e.preventDefault();showSlide(currentSlide-1);}
+});
+panels.forEach((panel,i)=>panel.addEventListener('click',e=>{
+ if(e.target===panel && i===currentSlide)showSlide(currentSlide+1);
+}));
+showSlide(0);
+
 window.addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;progress.style.width=(max>0?h.scrollTop/max*100:0)+'%'},{passive:true});
 
 // Lá thu rơi nhẹ, tự tắt chuyển động nếu người xem bật chế độ giảm animation.
