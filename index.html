@@ -223,9 +223,24 @@ header{position:relative;flex:0 0 auto;z-index:50}
 .knowledge-focus .term-body b,.knowledge-focus .applied h3,.knowledge-focus .applied small{color:#9c482f}
 .knowledge-focus .term-body b{background:linear-gradient(transparent 58%,rgba(198,154,91,.28) 58%)}
 .knowledge-focus .applied small{font-weight:800;letter-spacing:.08em}
-.knowledge-centered .slide-content{display:flex;align-items:center;justify-content:center;padding-top:24px;padding-bottom:24px}
+.knowledge-centered .slide-content{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:18px;padding-top:24px;padding-bottom:24px}
 .knowledge-centered .section{min-height:auto!important;padding-top:0!important;padding-bottom:0!important}
 .knowledge-centered .glossary-grid,.knowledge-centered .applied-grid{width:100%}
+.knowledge-stack .definition-callout{width:100%;margin:0}
+.analysis-focus .slide-content{height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:clamp(20px,4vh,48px);padding-bottom:clamp(20px,4vh,48px)}
+.analysis-focus .analysis{width:100%;align-items:stretch}
+.analysis-focus .analysis article{opacity:0;transform:translateY(30px) scale(.965);box-shadow:0 10px 28px rgba(45,36,25,.07);border-radius:4px}
+.analysis-focus.active .analysis article{animation:analysisPop .62s cubic-bezier(.18,.82,.24,1.12) forwards}
+.analysis-focus.active .analysis article:nth-child(1){animation-delay:.08s}
+.analysis-focus.active .analysis article:nth-child(2){animation-delay:.25s}
+@keyframes analysisPop{to{opacity:1;transform:translateY(0) scale(1)}}
+.analysis-focus .verse,.analysis-focus .analysis h3,.analysis-focus .insight b{color:#9c482f;font-weight:800}
+.analysis-focus .verse{background:linear-gradient(transparent 58%,rgba(198,154,91,.28) 58%);display:inline-block;padding:0 2px}
+.analysis-focus .analysis h3{background:linear-gradient(transparent 72%,rgba(198,154,91,.22) 72%);width:fit-content;max-width:100%}
+.analysis-focus .insight b{background:linear-gradient(transparent 58%,rgba(198,154,91,.28) 58%)}
+.analysis-centered .slide-content{align-items:center;justify-content:center}
+.analysis-centered .analysis{max-width:1000px}
+@media(prefers-reduced-motion:reduce){.analysis-focus .analysis article{opacity:1;transform:none}.analysis-focus.active .analysis article{animation:none}}
 @media(prefers-reduced-motion:reduce){
  .knowledge-focus .term,.knowledge-focus .applied{opacity:1;transform:none}
  .knowledge-focus.active .term,.knowledge-focus.active .applied{animation:none}
@@ -408,6 +423,9 @@ slideItems.forEach((item,index)=>{
 // Fine-tune the five knowledge slides (presentation slides 2–6).
 [1,2,3,4,5].forEach(i=>panels[i]?.classList.add('knowledge-focus'));
 [2,3,5].forEach(i=>panels[i]?.classList.add('knowledge-centered'));
+panels[3]?.classList.add('knowledge-stack');
+[9,10].forEach(i=>panels[i]?.classList.add('analysis-focus'));
+panels[10]?.classList.add('analysis-centered');
 main.remove();
 document.querySelector('header').after(stage);
 const hint=document.createElement('div');hint.className='slide-hint';hint.textContent='← → hoặc bấm nút để chuyển slide';document.body.appendChild(hint);
@@ -461,9 +479,11 @@ panels.forEach((panel,i)=>panel.addEventListener('click',e=>{
 document.querySelectorAll('.knowledge-slide .term').forEach(term=>{term.open=true;term.querySelector('summary')?.setAttribute('aria-expanded','true')});
 // Highlight key literary terms without changing the wording.
 document.querySelectorAll('.knowledge-slide .term-body b,.knowledge-slide .applied h3').forEach(el=>el.classList.add('keyword'));
+document.querySelectorAll('.analysis-focus .verse,.analysis-focus .analysis h3,.analysis-focus .insight b').forEach(el=>el.classList.add('keyword'));
 // Animate each slide's entrance in a predictable sequence when it becomes active.
 function replaySlideMotion(panel){
  panel.querySelectorAll('#tacgia .card,#bo-cuc .poem-part,#nghethuat .art,#doc-hieu .analysis article').forEach(el=>{el.style.animation='none';void el.offsetWidth;el.style.animation='';});
+ panel.querySelectorAll('.analysis-focus .analysis article').forEach(el=>{el.style.animation='none';void el.offsetWidth;el.style.animation='';});
 }
 
 showSlide(0);
