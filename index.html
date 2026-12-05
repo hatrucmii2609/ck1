@@ -119,6 +119,12 @@ header{position:relative;flex:0 0 auto;z-index:50}
  .darkband{min-height:300px!important}
 }
 
+
+/* TYPEWRITER FOR THE OPENING SLIDE */
+.hero-desc.typing::after{content:"";display:inline-block;width:2px;height:1em;margin-left:4px;vertical-align:-.12em;background:#d5ad78;animation:typeCaret .8s steps(1,end) infinite}
+@keyframes typeCaret{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.hero-desc.typing::after{animation:none;opacity:0}}
+
 </style>
 </head>
 <body>
@@ -266,6 +272,21 @@ main.remove();
 document.querySelector('header').after(stage);
 const hint=document.createElement('div');hint.className='slide-hint';hint.textContent='← → hoặc bấm nút để chuyển slide';document.body.appendChild(hint);
 let currentSlide=0;
+let heroTypingTimer=null;
+const heroDesc=document.querySelector('.hero-desc');
+const heroFullText=heroDesc ? heroDesc.textContent.trim() : '';
+function typeHeroDescription(){
+ if(!heroDesc)return;
+ if(heroTypingTimer)clearInterval(heroTypingTimer);
+ heroDesc.classList.add('typing');
+ heroDesc.setAttribute('aria-label',heroFullText);
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){heroDesc.textContent=heroFullText;heroDesc.classList.remove('typing');return;}
+ heroDesc.textContent='';let i=0;
+ heroTypingTimer=setInterval(()=>{
+  heroDesc.textContent=heroFullText.slice(0,++i);
+  if(i>=heroFullText.length){clearInterval(heroTypingTimer);heroTypingTimer=null;heroDesc.classList.remove('typing');}
+ },30);
+}
 const counter=document.getElementById('slideCounter'),prev=document.getElementById('prevSlide'),next=document.getElementById('nextSlide');
 function showSlide(index){
  currentSlide=Math.max(0,Math.min(index,panels.length-1));
@@ -273,6 +294,8 @@ function showSlide(index){
  counter.textContent=String(currentSlide+1).padStart(2,'0')+' / '+String(panels.length).padStart(2,'0');
  prev.disabled=currentSlide===0;next.disabled=currentSlide===panels.length-1;
  progress.style.width=((currentSlide+1)/panels.length*100)+'%';
+ if(currentSlide===0)typeHeroDescription();
+ else if(heroTypingTimer){clearInterval(heroTypingTimer);heroTypingTimer=null;heroDesc.textContent=heroFullText;heroDesc.classList.remove('typing');}
 }
 prev.addEventListener('click',()=>showSlide(currentSlide-1));
 next.addEventListener('click',()=>showSlide(currentSlide+1));
