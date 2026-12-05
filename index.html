@@ -125,11 +125,80 @@ header{position:relative;flex:0 0 auto;z-index:50}
 @keyframes typeCaret{50%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.hero-desc.typing::after{animation:none;opacity:0}}
 
+/* PRESENTATION POLISH · SLIDE-SPECIFIC MOTION */
+.knowledge-slide .lead{margin-bottom:22px}
+.knowledge-slide .glossary-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.knowledge-slide .term{height:100%;box-shadow:0 8px 24px rgba(45,36,25,.045)}
+.knowledge-slide .term summary{cursor:default;padding:14px 16px;color:#754332}
+.knowledge-slide .term summary:after{display:none}
+.knowledge-slide .term-body{display:block!important;padding:0 16px 16px}
+.knowledge-slide .term-body p{margin:0 0 8px}
+.knowledge-slide .definition-callout{margin-top:20px}
+.knowledge-slide .applied-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.knowledge-slide .applied{min-height:205px}
+.keyword,.term-body b,.applied h3{color:#9c482f}
+.keyword{background:linear-gradient(transparent 58%,rgba(198,154,91,.32) 58%);font-weight:800}
+#tacgia .card{opacity:0;transform:translateY(34px) scale(.96)}
+#tacgia.active .card{animation:cardPop .65s cubic-bezier(.18,.8,.25,1.15) forwards}
+#tacgia.active .card:nth-child(1){animation-delay:.12s}
+#tacgia.active .card:nth-child(2){animation-delay:.34s}
+#tacgia.active .card:nth-child(3){animation-delay:.56s}
+@keyframes cardPop{to{opacity:1;transform:translateY(0) scale(1)}}
+.quote-type{min-height:2em}
+.quote-type.typing::after,.darkband h2.typing::after{content:"";display:inline-block;width:2px;height:.9em;margin-left:4px;vertical-align:-.08em;background:var(--rust);animation:typeCaret .8s steps(1,end) infinite}
+.timeline{position:relative}
+.timeline:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--rust),var(--gold));transform:scaleX(0);transform-origin:left}
+#bo-cuc.active .timeline:before{animation:waterLine 1.6s ease forwards}
+@keyframes waterLine{to{transform:scaleX(1)}}
+#bo-cuc .time{border-top:0}
+#bo-cuc .time:before{opacity:0}
+#bo-cuc .time b,#bo-cuc .time p{opacity:0;transform:translateY(10px)}
+#bo-cuc.active .time:before{animation:dotAppear .35s ease forwards;animation-delay:calc(.45s + var(--order)*.28s)}
+#bo-cuc.active .time b,#bo-cuc.active .time p{animation:riseText .45s ease forwards;animation-delay:calc(.65s + var(--order)*.28s)}
+#bo-cuc .time:nth-child(1){--order:0}#bo-cuc .time:nth-child(2){--order:1}#bo-cuc .time:nth-child(3){--order:2}#bo-cuc .time:nth-child(4){--order:3}
+@keyframes dotAppear{to{opacity:1}}
+@keyframes riseText{to{opacity:1;transform:translateY(0)}}
+#bo-cuc .poem-part{opacity:0;transform:translateY(24px)}
+#bo-cuc.active .poem-part{animation:cardPop .65s ease forwards}
+#bo-cuc.active .poem-part:nth-child(1){animation-delay:.2s}
+#bo-cuc.active .poem-part:nth-child(2){animation-delay:.55s}
+#doc-hieu .analysis article{opacity:1;transform:none}
+#doc-hieu.active .analysis article{animation:cardPop .55s ease both}
+#doc-hieu.active .analysis article:nth-child(1){animation-delay:.08s}
+#doc-hieu.active .analysis article:nth-child(2){animation-delay:.22s}
+#doc-hieu.active .analysis article:nth-child(3){animation-delay:.36s}
+#doc-hieu.active .analysis article:nth-child(4){animation-delay:.5s}
+#nghethuat .art{opacity:0;transform:translateY(30px) scale(.97)}
+#nghethuat.active .art{animation:cardPop .55s cubic-bezier(.18,.8,.25,1.15) forwards}
+#nghethuat.active .art:nth-child(1){animation-delay:.08s}
+#nghethuat.active .art:nth-child(2){animation-delay:.2s}
+#nghethuat.active .art:nth-child(3){animation-delay:.32s}
+#nghethuat.active .art:nth-child(4){animation-delay:.44s}
+#nghethuat.active .art:nth-child(5){animation-delay:.56s}
+#nghethuat.active .art:nth-child(6){animation-delay:.68s}
+#tongket .section-head h2{color:#8e482f}
+#tongket .takeaway{grid-template-columns:1.15fr .85fr;gap:22px}
+#tongket .bigline{font-size:clamp(23px,3.2vw,39px);line-height:1.28;padding:22px 24px;background:#e9e1d2;border-left:3px solid var(--rust);border-radius:2px}
+#tongket .summary{font-size:12px}
+#tongket .summary p{margin:0 0 12px}
+#tongket .summary b{color:#9c482f}
+@media(max-width:760px){
+ .knowledge-slide .glossary-grid,.knowledge-slide .applied-grid{grid-template-columns:1fr}
+ .knowledge-slide .term-body{font-size:11px}
+ #tongket .takeaway{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ #tacgia .card,#bo-cuc .poem-part,#nghethuat .art{opacity:1;transform:none}
+ #tacgia.active .card,#bo-cuc.active .poem-part,#nghethuat.active .art{animation:none}
+ #bo-cuc .timeline:before{transform:scaleX(1)}
+ #bo-cuc .time b,#bo-cuc .time p{opacity:1;transform:none}
+}
+
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<header><nav class="nav"><div class="brand">VĂN HỌC · 10</div><div class="presentation-controls"><button id="prevSlide" type="button">← Trước</button><span id="slideCounter">01 / 10</span><button id="nextSlide" class="primary" type="button">Tiếp →</button><button class="navbtn" onclick="window.print()">In / PDF ↗</button></div></nav></header>
+<header><nav class="nav"><div class="brand">VĂN HỌC · 10</div><div class="presentation-controls"><button id="prevSlide" type="button">← Trước</button><span id="slideCounter">01 / 15</span><button id="nextSlide" class="primary" type="button">Tiếp →</button><button class="navbtn" onclick="window.print()">In / PDF ↗</button></div></nav></header>
 <section class="hero">
  <div class="hero-inner">
   <div class="eyebrow">Bài 02 · Vẻ đẹp của thơ ca</div>
@@ -262,11 +331,34 @@ const stage=document.createElement('div');stage.id='slideStage';
 const hero=document.querySelector('.hero');const main=document.querySelector('main');const footer=document.querySelector('footer');
 const slideItems=[hero,...Array.from(main.children),footer].filter(Boolean);
 const panels=[];
+function makePanel(label, nodes, extraClass=''){
+ const panel=document.createElement('section');panel.className='slide-panel '+extraClass;panel.setAttribute('aria-label',label);
+ const content=document.createElement('div');content.className='slide-content';
+ nodes.forEach(node=>{if(node)content.appendChild(node)});
+ panel.appendChild(content);stage.appendChild(panel);panels.push(panel);return panel;
+}
 slideItems.forEach((item,index)=>{
- const panel=document.createElement('section');panel.className='slide-panel';panel.setAttribute('aria-label','Slide '+(index+1));
- if(item===hero||item===footer){panel.appendChild(item);}
- else{const content=document.createElement('div');content.className='slide-content';content.appendChild(item);panel.appendChild(content);}
- stage.appendChild(panel);panels.push(panel);
+ if(item.id==='trithuc'){
+  const head=item.querySelector('.section-head'),lead=item.querySelector('.lead'),terms=[...item.querySelectorAll('.term')],callout=item.querySelector('.definition-callout'),appliedTitle=item.querySelector('.applied-title'),applied=[...item.querySelectorAll('.applied')];
+  for(let i=0;i<terms.length;i+=3){
+   const group=document.createElement('div');group.className='glossary-grid';
+   terms.slice(i,i+3).forEach(term=>{term.open=true;group.appendChild(term)});
+   const nodes=[];if(i===0)nodes.push(head,lead);nodes.push(group);
+   if(i===6&&callout)nodes.push(callout);
+   makePanel('Tri thức ngữ văn · '+(Math.floor(i/3)+1),nodes,'knowledge-slide');
+  }
+  for(let i=0;i<applied.length;i+=3){
+   const group=document.createElement('div');group.className='applied-grid';
+   applied.slice(i,i+3).forEach(card=>group.appendChild(card));
+   const nodes=[];if(i===0&&appliedTitle)nodes.push(appliedTitle);nodes.push(group);
+   makePanel('Tri thức trong Thu hứng · '+(Math.floor(i/3)+1),nodes,'knowledge-slide applied-slide');
+  }
+ }else{
+  const panel=document.createElement('section');panel.className='slide-panel';panel.setAttribute('aria-label','Slide '+(panels.length+1));
+  if(item===hero||item===footer){panel.appendChild(item);}
+  else{const content=document.createElement('div');content.className='slide-content';content.appendChild(item);panel.appendChild(content);}
+  stage.appendChild(panel);panels.push(panel);
+ }
 });
 main.remove();
 document.querySelector('header').after(stage);
@@ -275,6 +367,10 @@ let currentSlide=0;
 let heroTypingTimer=null;
 const heroDesc=document.querySelector('.hero-desc');
 const heroFullText=heroDesc ? heroDesc.textContent.trim() : '';
+const quote=document.querySelector('#tacpham .quote');const quoteFull=quote?quote.textContent:'';
+const thesisTitle=document.querySelector('.darkband h2');const thesisFull=thesisTitle?thesisTitle.textContent:'';
+let sectionTypingTimer=null;
+function typeText(el,full,speed=42){if(!el)return;if(sectionTypingTimer)clearInterval(sectionTypingTimer);el.classList.add('typing');el.textContent='';let i=0;sectionTypingTimer=setInterval(()=>{el.textContent=full.slice(0,++i);if(i>=full.length){clearInterval(sectionTypingTimer);sectionTypingTimer=null;el.classList.remove('typing');}},speed);}
 function typeHeroDescription(){
  if(!heroDesc)return;
  if(heroTypingTimer)clearInterval(heroTypingTimer);
@@ -290,12 +386,18 @@ function typeHeroDescription(){
 const counter=document.getElementById('slideCounter'),prev=document.getElementById('prevSlide'),next=document.getElementById('nextSlide');
 function showSlide(index){
  currentSlide=Math.max(0,Math.min(index,panels.length-1));
- panels.forEach((p,i)=>{p.classList.toggle('active',i===currentSlide);if(i===currentSlide)p.scrollTop=0;});
+ panels.forEach((p,i)=>{p.classList.toggle('active',i===currentSlide);if(i===currentSlide){p.scrollTop=0;replaySlideMotion(p);}});
  counter.textContent=String(currentSlide+1).padStart(2,'0')+' / '+String(panels.length).padStart(2,'0');
  prev.disabled=currentSlide===0;next.disabled=currentSlide===panels.length-1;
  progress.style.width=((currentSlide+1)/panels.length*100)+'%';
  if(currentSlide===0)typeHeroDescription();
  else if(heroTypingTimer){clearInterval(heroTypingTimer);heroTypingTimer=null;heroDesc.textContent=heroFullText;heroDesc.classList.remove('typing');}
+ if(sectionTypingTimer){clearInterval(sectionTypingTimer);sectionTypingTimer=null;}
+ if(quote){quote.textContent=quoteFull;quote.classList.remove('typing');}
+ if(thesisTitle){thesisTitle.textContent=thesisFull;thesisTitle.classList.remove('typing');}
+ const activePanel=panels[currentSlide];
+ if(activePanel?.querySelector('#tacpham .quote'))typeText(quote,quoteFull,38);
+ if(activePanel?.querySelector('.darkband h2'))typeText(thesisTitle,thesisFull,48);
 }
 prev.addEventListener('click',()=>showSlide(currentSlide-1));
 next.addEventListener('click',()=>showSlide(currentSlide+1));
@@ -306,9 +408,41 @@ document.addEventListener('keydown',e=>{
 panels.forEach((panel,i)=>panel.addEventListener('click',e=>{
  if(i===currentSlide && !e.target.closest('button,a,summary,details,.quiz,.term,input,textarea,select'))showSlide(currentSlide+1);
 }));
+
+// Reopen every knowledge card as a visible, read-only information panel.
+document.querySelectorAll('.knowledge-slide .term').forEach(term=>{term.open=true;term.querySelector('summary')?.setAttribute('aria-expanded','true')});
+// Highlight key literary terms without changing the wording.
+document.querySelectorAll('.knowledge-slide .term-body b,.knowledge-slide .applied h3').forEach(el=>el.classList.add('keyword'));
+// Animate each slide's entrance in a predictable sequence when it becomes active.
+function replaySlideMotion(panel){
+ panel.querySelectorAll('#tacgia .card,#bo-cuc .poem-part,#nghethuat .art,#doc-hieu .analysis article').forEach(el=>{el.style.animation='none';void el.offsetWidth;el.style.animation='';});
+}
+
 showSlide(0);
 
 window.addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;progress.style.width=(max>0?h.scrollTop/max*100:0)+'%'},{passive:true});
+
+
+// Soft, synthesized leaf-rustle ambience. Starts only after the viewer taps the sound control.
+const soundButton=document.createElement('button');soundButton.id='leafSound';soundButton.type='button';soundButton.textContent='♪ Âm thanh: tắt';soundButton.setAttribute('aria-pressed','false');
+soundButton.style.cssText='border:1px solid var(--line);background:#fffaf2;color:var(--ink);padding:8px 12px;border-radius:30px;font:600 11px var(--sans);cursor:pointer';
+document.querySelector('.presentation-controls').insertBefore(soundButton,document.querySelector('.presentation-controls .navbtn'));
+let audioCtx=null,soundTimer=null,soundOn=false;
+function rustle(){
+ if(!audioCtx||!soundOn)return;
+ const duration=1.15,frames=Math.floor(audioCtx.sampleRate*duration),buffer=audioCtx.createBuffer(1,frames,audioCtx.sampleRate),data=buffer.getChannelData(0);
+ for(let i=0;i<frames;i++){const fade=Math.sin(Math.PI*i/frames);data[i]=(Math.random()*2-1)*fade*fade*.16;}
+ const source=audioCtx.createBufferSource();source.buffer=buffer;
+ const filter=audioCtx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=1050;
+ const gain=audioCtx.createGain();gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.10,audioCtx.currentTime+.16);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);
+ source.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);source.start();source.stop(audioCtx.currentTime+duration);
+}
+soundButton.addEventListener('click',async()=>{
+ if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ if(audioCtx.state==='suspended')await audioCtx.resume();
+ soundOn=!soundOn;soundButton.textContent=soundOn?'♪ Âm thanh: bật':'♪ Âm thanh: tắt';soundButton.setAttribute('aria-pressed',String(soundOn));
+ if(soundOn){rustle();soundTimer=setInterval(rustle,5200);}else{clearInterval(soundTimer);soundTimer=null;}
+});
 
 // Lá thu rơi nhẹ, tự tắt chuyển động nếu người xem bật chế độ giảm animation.
 const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
