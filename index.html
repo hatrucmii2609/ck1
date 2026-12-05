@@ -201,6 +201,36 @@ header{position:relative;flex:0 0 auto;z-index:50}
  #bo-cuc .time b,#bo-cuc .time p{opacity:1;transform:none}
 }
 
+
+/* Knowledge slides 2–6: staggered pop-up cards and centered layouts */
+.knowledge-focus .slide-content{height:100%}
+.knowledge-focus .section{width:100%}
+.knowledge-focus .term,.knowledge-focus .applied{
+ opacity:0;transform:translateY(28px) scale(.965);
+}
+.knowledge-focus.active .term,.knowledge-focus.active .applied{
+ animation:knowledgePop .62s cubic-bezier(.18,.82,.24,1.12) forwards;
+}
+.knowledge-focus.active .term:nth-child(1),.knowledge-focus.active .applied:nth-child(1){animation-delay:.08s}
+.knowledge-focus.active .term:nth-child(2),.knowledge-focus.active .applied:nth-child(2){animation-delay:.2s}
+.knowledge-focus.active .term:nth-child(3),.knowledge-focus.active .applied:nth-child(3){animation-delay:.32s}
+.knowledge-focus.active .term:nth-child(4),.knowledge-focus.active .applied:nth-child(4){animation-delay:.44s}
+.knowledge-focus.active .term:nth-child(5),.knowledge-focus.active .applied:nth-child(5){animation-delay:.56s}
+.knowledge-focus.active .term:nth-child(6),.knowledge-focus.active .applied:nth-child(6){animation-delay:.68s}
+@keyframes knowledgePop{0%{opacity:0;transform:translateY(28px) scale(.965)}75%{opacity:1;transform:translateY(-3px) scale(1.008)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.knowledge-focus .term summary>span{display:inline-block;background:linear-gradient(transparent 55%,rgba(198,154,91,.38) 55%);font-weight:800;color:#8f432e}
+.knowledge-focus .term summary .term-index{color:#a64f35}
+.knowledge-focus .term-body b,.knowledge-focus .applied h3,.knowledge-focus .applied small{color:#9c482f}
+.knowledge-focus .term-body b{background:linear-gradient(transparent 58%,rgba(198,154,91,.28) 58%)}
+.knowledge-focus .applied small{font-weight:800;letter-spacing:.08em}
+.knowledge-centered .slide-content{display:flex;align-items:center;justify-content:center;padding-top:24px;padding-bottom:24px}
+.knowledge-centered .section{min-height:auto!important;padding-top:0!important;padding-bottom:0!important}
+.knowledge-centered .glossary-grid,.knowledge-centered .applied-grid{width:100%}
+@media(prefers-reduced-motion:reduce){
+ .knowledge-focus .term,.knowledge-focus .applied{opacity:1;transform:none}
+ .knowledge-focus.active .term,.knowledge-focus.active .applied{animation:none}
+}
+
 </style>
 </head>
 <body>
@@ -375,6 +405,9 @@ slideItems.forEach((item,index)=>{
   stage.appendChild(panel);panels.push(panel);
  }
 });
+// Fine-tune the five knowledge slides (presentation slides 2–6).
+[1,2,3,4,5].forEach(i=>panels[i]?.classList.add('knowledge-focus'));
+[2,3,5].forEach(i=>panels[i]?.classList.add('knowledge-centered'));
 main.remove();
 document.querySelector('header').after(stage);
 const hint=document.createElement('div');hint.className='slide-hint';hint.textContent='← → hoặc bấm nút để chuyển slide';document.body.appendChild(hint);
