@@ -126,6 +126,13 @@ header{position:relative;flex:0 0 auto;z-index:50}
 @media(prefers-reduced-motion:reduce){.hero-desc.typing::after{animation:none;opacity:0}}
 
 /* PRESENTATION POLISH · SLIDE-SPECIFIC MOTION */
+.analysis-slide .analysis{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.analysis-slide .analysis article{box-shadow:0 8px 24px rgba(45,36,25,.045);padding:clamp(20px,3vw,30px)}
+.analysis-slide .analysis .verse{color:#9c482f;font-weight:800}
+.analysis-slide .analysis h3{color:#754332}
+.analysis-slide .analysis .insight b{color:#9c482f}
+@media(max-width:760px){.analysis-slide .analysis{grid-template-columns:1fr}}
+
 .knowledge-slide .lead{margin-bottom:22px}
 .knowledge-slide .glossary-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
 .knowledge-slide .term{height:100%;box-shadow:0 8px 24px rgba(45,36,25,.045)}
@@ -198,7 +205,7 @@ header{position:relative;flex:0 0 auto;z-index:50}
 </head>
 <body>
 <div class="progress" id="progress"></div>
-<header><nav class="nav"><div class="brand">VĂN HỌC · 10</div><div class="presentation-controls"><button id="prevSlide" type="button">← Trước</button><span id="slideCounter">01 / 15</span><button id="nextSlide" class="primary" type="button">Tiếp →</button><button class="navbtn" onclick="window.print()">In / PDF ↗</button></div></nav></header>
+<header><nav class="nav"><div class="brand">VĂN HỌC · 10</div><div class="presentation-controls"><button id="prevSlide" type="button">← Trước</button><span id="slideCounter">01 / 16</span><button id="nextSlide" class="primary" type="button">Tiếp →</button><button class="navbtn" onclick="window.print()">In / PDF ↗</button></div></nav></header>
 <section class="hero">
  <div class="hero-inner">
   <div class="eyebrow">Bài 02 · Vẻ đẹp của thơ ca</div>
@@ -352,6 +359,14 @@ slideItems.forEach((item,index)=>{
    applied.slice(i,i+3).forEach(card=>group.appendChild(card));
    const nodes=[];if(i===0&&appliedTitle)nodes.push(appliedTitle);nodes.push(group);
    makePanel('Tri thức trong Thu hứng · '+(Math.floor(i/3)+1),nodes,'knowledge-slide applied-slide');
+  }
+ }else if(item.id==='doc-hieu'){
+  const head=item.querySelector('.section-head'),articles=[...item.querySelectorAll('.analysis article')];
+  for(let i=0;i<articles.length;i+=2){
+   const group=document.createElement('div');group.className='analysis';
+   articles.slice(i,i+2).forEach(article=>group.appendChild(article));
+   const nodes=[];if(i===0)nodes.push(head);nodes.push(group);
+   makePanel('Đọc hiểu văn bản · '+(Math.floor(i/2)+1),nodes,'analysis-slide');
   }
  }else{
   const panel=document.createElement('section');panel.className='slide-panel';panel.setAttribute('aria-label','Slide '+(panels.length+1));
